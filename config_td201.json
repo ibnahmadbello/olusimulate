@@ -1,0 +1,760 @@
+{
+ "parameters": [
+  {
+   "name": "bore_m",
+   "value": 70,
+   "unit": "mm",
+   "status": "CONFIRMED",
+   "source": "TD201 paper"
+  },
+  {
+   "name": "stroke_m",
+   "value": 54,
+   "unit": "mm",
+   "status": "CONFIRMED",
+   "source": "TD201 paper"
+  },
+  {
+   "name": "cr",
+   "value": 8.5,
+   "unit": "-",
+   "status": "CONFIRMED",
+   "source": "TD201 paper"
+  },
+  {
+   "name": "rod_ratio",
+   "value": 3.5,
+   "unit": "-",
+   "status": "ASSUMED",
+   "source": "spec section 2: rod length / crank radius"
+  },
+  {
+   "name": "disp_reported_m3",
+   "value": 196,
+   "unit": "cc",
+   "status": "OPEN",
+   "source": "TD201 reports 196 cc; bore and stroke give ~208 cc (decision gate 1). Used for the S0 flag only"
+  },
+  {
+   "name": "ivc_abdc_rad",
+   "value": 40,
+   "unit": "deg",
+   "status": "ASSUMED",
+   "source": "spec section 2, range 30-60",
+   "bounds": [
+    30,
+    60
+   ]
+  },
+  {
+   "name": "evo_bbdc_rad",
+   "value": 45,
+   "unit": "deg",
+   "status": "ASSUMED",
+   "source": "spec section 2, range 40-60",
+   "bounds": [
+    40,
+    60
+   ]
+  },
+  {
+   "name": "spark_btdc_rad",
+   "value": 25,
+   "unit": "deg",
+   "status": "OPEN",
+   "source": "tunable; 25 deg is a default for sanity runs only, record per run",
+   "bounds": [
+    0,
+    50
+   ]
+  },
+  {
+   "name": "flame_dev_rad",
+   "value": 10,
+   "unit": "deg",
+   "status": "PLACEHOLDER",
+   "source": "spec: about 10 deg; bounds proposed in code handover, confirm with supervisor",
+   "bounds": [
+    5,
+    20
+   ]
+  },
+  {
+   "name": "N_rpm",
+   "value": 2400,
+   "unit": "rpm",
+   "status": "CONFIRMED",
+   "source": "TD201 speed range 2000-2800, step 200",
+   "bounds": [
+    2000,
+    2800
+   ]
+  },
+  {
+   "name": "phi",
+   "value": 1.0,
+   "unit": "-",
+   "status": "ASSUMED",
+   "source": "spec section 2"
+  },
+  {
+   "name": "p_ivc_Pa",
+   "value": 1.0,
+   "unit": "bar",
+   "status": "ASSUMED",
+   "source": "spec section 2: wide open throttle, near ambient"
+  },
+  {
+   "name": "t_ivc_K",
+   "value": 330,
+   "unit": "K",
+   "status": "ASSUMED",
+   "source": "spec section 2"
+  },
+  {
+   "name": "residual_fraction",
+   "value": 0.0,
+   "unit": "-",
+   "status": "ASSUMED",
+   "source": "spec: excluded in version 1 (must be 0)"
+  },
+  {
+   "name": "ethanol_vol_frac",
+   "value": 0.0,
+   "unit": "-",
+   "status": "CONFIRMED",
+   "source": "TD201 E0 to E12",
+   "bounds": [
+    0,
+    0.12
+   ]
+  },
+  {
+   "name": "gamma_u",
+   "value": 1.35,
+   "unit": "-",
+   "status": "ASSUMED",
+   "source": "spec section 2"
+  },
+  {
+   "name": "gamma_b",
+   "value": 1.27,
+   "unit": "-",
+   "status": "ASSUMED",
+   "source": "spec section 2"
+  },
+  {
+   "name": "r_gas_JkgK",
+   "value": 287,
+   "unit": "J/(kg K)",
+   "status": "ASSUMED",
+   "source": "spec section 2"
+  },
+  {
+   "name": "r_air_JkgK",
+   "value": 287,
+   "unit": "J/(kg K)",
+   "status": "ASSUMED",
+   "source": "spec S4"
+  },
+  {
+   "name": "r_univ_JmolK",
+   "value": 8.314,
+   "unit": "J/(mol K)",
+   "status": "CONFIRMED",
+   "source": "physical constant"
+  },
+  {
+   "name": "m_air_molar_kgmol",
+   "value": 0.02897,
+   "unit": "kg/mol",
+   "status": "CONFIRMED",
+   "source": "spec S4 (molar mass of air)"
+  },
+  {
+   "name": "k_to_c_offset",
+   "value": 273.15,
+   "unit": "K",
+   "status": "CONFIRMED",
+   "source": "physical constant"
+  },
+  {
+   "name": "woschni_c_h",
+   "value": 3.26,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "spec S6 Woschni constant"
+  },
+  {
+   "name": "woschni_vel_factor",
+   "value": 2.28,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "spec S6 velocity factor (first version)"
+  },
+  {
+   "name": "woschni_exp_bore",
+   "value": -0.2,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "spec S6 exponent on B"
+  },
+  {
+   "name": "woschni_exp_p",
+   "value": 0.8,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "spec S6 exponent on p (kPa)"
+  },
+  {
+   "name": "woschni_exp_T",
+   "value": -0.55,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "spec S6 exponent on T"
+  },
+  {
+   "name": "woschni_exp_w",
+   "value": 0.8,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "spec S6 exponent on w"
+  },
+  {
+   "name": "t_wall_K",
+   "value": 480,
+   "unit": "K",
+   "status": "OPEN",
+   "source": "spec: above 450 K for air-cooled; value to be chosen with supervisor; bounds proposed in code handover, confirm with supervisor",
+   "bounds": [
+    451,
+    650
+   ]
+  },
+  {
+   "name": "eta_mech",
+   "value": 0.85,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "spec decision gate 4; bounds proposed in code handover, confirm with supervisor",
+   "bounds": [
+    0.7,
+    0.95
+   ]
+  },
+  {
+   "name": "f_exh",
+   "value": 1.0,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec S8 first-order EGT proxy; bounds proposed in code handover, confirm with supervisor",
+   "bounds": [
+    0.7,
+    1.1
+   ]
+  },
+  {
+   "name": "limit_phi_min",
+   "value": 0.6,
+   "unit": "-",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "limit_phi_max",
+   "value": 1.4,
+   "unit": "-",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "limit_vd_mismatch",
+   "value": 0.02,
+   "unit": "-",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "limit_valve_angle_max_rad",
+   "value": 90,
+   "unit": "deg",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "limit_tb_max_K",
+   "value": 4000,
+   "unit": "K",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "xb_min_for_tb",
+   "value": 1e-06,
+   "unit": "-",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "tol_bte_bsfc",
+   "value": 0.005,
+   "unit": "-",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "tol_energy_drift",
+   "value": 0.05,
+   "unit": "-",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "tol_qc_closure",
+   "value": 0.001,
+   "unit": "-",
+   "status": "ASSUMED",
+   "source": "chosen: trapezoid check of cumulative heat release"
+  },
+  {
+   "name": "solver_max_step_rad",
+   "value": 0.5,
+   "unit": "deg",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "solver_rtol",
+   "value": 1e-06,
+   "unit": "-",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "solver_atol_Pa",
+   "value": 1.0,
+   "unit": "Pa",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "output_step_rad",
+   "value": 0.5,
+   "unit": "deg",
+   "status": "CONFIRMED",
+   "source": "spec: at least one output point per degree"
+  },
+  {
+   "name": "sweep_max_cases_before_s10",
+   "value": 20,
+   "unit": "-",
+   "status": "ASSUMED",
+   "source": "spec S9: no large sweep until S10 is accepted"
+  },
+  {
+   "name": "knock_enabled",
+   "value": 0,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "optional indicator, off by default"
+  },
+  {
+   "name": "knock_a_ms",
+   "value": 17.68,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "Douglas-type induction-time fit recalled from memory, VERIFY against literature before use"
+  },
+  {
+   "name": "knock_on_exp",
+   "value": 3.402,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "same, exponent on octane number / 100"
+  },
+  {
+   "name": "knock_n",
+   "value": 1.7,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "same, pressure exponent (pressure in atm)"
+  },
+  {
+   "name": "knock_b_K",
+   "value": 3800,
+   "unit": "K",
+   "status": "OPEN",
+   "source": "same, activation temperature"
+  },
+  {
+   "name": "knock_p_ref_Pa",
+   "value": 101325,
+   "unit": "Pa",
+   "status": "CONFIRMED",
+   "source": "1 atm reference for the knock fit"
+  },
+  {
+   "name": "gasoline.lhv_Jkg",
+   "value": 44.0,
+   "unit": "MJ/kg",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table"
+  },
+  {
+   "name": "gasoline.afr_stoich",
+   "value": 14.7,
+   "unit": "kg/kg",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table"
+  },
+  {
+   "name": "gasoline.density_kgm3",
+   "value": 0.75,
+   "unit": "g/cm3",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table"
+  },
+  {
+   "name": "gasoline.octane",
+   "value": 91,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table"
+  },
+  {
+   "name": "gasoline.wiebe_a",
+   "value": 5,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table; bounds proposed in code handover, confirm with supervisor",
+   "bounds": [
+    3,
+    8
+   ]
+  },
+  {
+   "name": "gasoline.wiebe_m",
+   "value": 2,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table; bounds proposed in code handover, confirm with supervisor",
+   "bounds": [
+    0.5,
+    4
+   ]
+  },
+  {
+   "name": "gasoline.burn_dur_rad",
+   "value": 60,
+   "unit": "deg",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table (midpoint of range)",
+   "bounds": [
+    55,
+    65
+   ]
+  },
+  {
+   "name": "gasoline.eta_comb",
+   "value": 0.965,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table (midpoint of 0.95-0.98)",
+   "bounds": [
+    0.95,
+    0.98
+   ]
+  },
+  {
+   "name": "ethanol.lhv_Jkg",
+   "value": 26.8,
+   "unit": "MJ/kg",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table"
+  },
+  {
+   "name": "ethanol.afr_stoich",
+   "value": 9.0,
+   "unit": "kg/kg",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table"
+  },
+  {
+   "name": "ethanol.density_kgm3",
+   "value": 0.7876,
+   "unit": "g/cm3",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table"
+  },
+  {
+   "name": "ethanol.octane",
+   "value": 108.6,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table"
+  },
+  {
+   "name": "ethanol.wiebe_a",
+   "value": 5,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table; bounds proposed in code handover, confirm with supervisor",
+   "bounds": [
+    3,
+    8
+   ]
+  },
+  {
+   "name": "ethanol.wiebe_m",
+   "value": 2,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table; bounds proposed in code handover, confirm with supervisor",
+   "bounds": [
+    0.5,
+    4
+   ]
+  },
+  {
+   "name": "ethanol.burn_dur_rad",
+   "value": 55,
+   "unit": "deg",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table (midpoint of range)",
+   "bounds": [
+    50,
+    60
+   ]
+  },
+  {
+   "name": "ethanol.eta_comb",
+   "value": 0.965,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table (midpoint of 0.95-0.98)",
+   "bounds": [
+    0.95,
+    0.98
+   ]
+  },
+  {
+   "name": "cng.lhv_Jkg",
+   "value": 50.0,
+   "unit": "MJ/kg",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table"
+  },
+  {
+   "name": "cng.afr_stoich",
+   "value": 17.2,
+   "unit": "kg/kg",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table"
+  },
+  {
+   "name": "cng.octane",
+   "value": 120,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table"
+  },
+  {
+   "name": "cng.wiebe_a",
+   "value": 5,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table; bounds proposed in code handover, confirm with supervisor",
+   "bounds": [
+    3,
+    8
+   ]
+  },
+  {
+   "name": "cng.wiebe_m",
+   "value": 2,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table; bounds proposed in code handover, confirm with supervisor",
+   "bounds": [
+    0.5,
+    4
+   ]
+  },
+  {
+   "name": "cng.burn_dur_rad",
+   "value": 65,
+   "unit": "deg",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table (midpoint of range)",
+   "bounds": [
+    60,
+    70
+   ]
+  },
+  {
+   "name": "cng.eta_comb",
+   "value": 0.965,
+   "unit": "-",
+   "status": "PLACEHOLDER",
+   "source": "spec fuel table (midpoint of 0.95-0.98)",
+   "bounds": [
+    0.95,
+    0.98
+   ]
+  },
+  {
+   "name": "cng.molar_mass_kgmol",
+   "value": 0.016043,
+   "unit": "kg/mol",
+   "status": "PLACEHOLDER",
+   "source": "pure methane; use real composition when known"
+  },
+  {
+   "name": "cng.air_mol_per_fuel_mol",
+   "value": 9.52,
+   "unit": "mol/mol",
+   "status": "ASSUMED",
+   "source": "pure methane stoichiometry (spec S4)"
+  },
+  {
+   "name": "plaus_p_motored_Pa",
+   "value": 15.5,
+   "unit": "bar",
+   "status": "CONFIRMED",
+   "source": "spec section 6 (gasoline, 2400 rpm, WOT; not TD201 values)",
+   "bounds": [
+    14,
+    17
+   ]
+  },
+  {
+   "name": "plaus_p_fired_Pa",
+   "value": 37.5,
+   "unit": "bar",
+   "status": "CONFIRMED",
+   "source": "spec section 6 (gasoline, 2400 rpm, WOT; not TD201 values)",
+   "bounds": [
+    30,
+    45
+   ]
+  },
+  {
+   "name": "plaus_theta_pmax_rad",
+   "value": 15,
+   "unit": "deg",
+   "status": "CONFIRMED",
+   "source": "spec section 6 (gasoline, 2400 rpm, WOT; not TD201 values)",
+   "bounds": [
+    10,
+    20
+   ]
+  },
+  {
+   "name": "plaus_bte",
+   "value": 0.25,
+   "unit": "-",
+   "status": "CONFIRMED",
+   "source": "spec section 6 (gasoline, 2400 rpm, WOT; not TD201 values)",
+   "bounds": [
+    0.2,
+    0.3
+   ]
+  },
+  {
+   "name": "plaus_bsfc_gkWh",
+   "value": 350,
+   "unit": "g/kWh",
+   "status": "CONFIRMED",
+   "source": "spec section 6 (gasoline, 2400 rpm, WOT; not TD201 values)",
+   "bounds": [
+    280,
+    420
+   ]
+  },
+  {
+   "name": "plaus_egt_C",
+   "value": 650,
+   "unit": "C",
+   "status": "CONFIRMED",
+   "source": "spec section 6 (gasoline, 2400 rpm, WOT; not TD201 values)",
+   "bounds": [
+    500,
+    800
+   ]
+  },
+  {
+   "name": "precheck_power_torque_tol",
+   "value": 0.05,
+   "unit": "-",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "precheck_bsfc_min_gkWh",
+   "value": 200,
+   "unit": "g/kWh",
+   "status": "ASSUMED",
+   "source": "TD201 BSFC axis 60-200 looks low; values below this are flagged"
+  },
+  {
+   "name": "calib_w_power",
+   "value": 1.0,
+   "unit": "-",
+   "status": "ASSUMED",
+   "source": "weight in J"
+  },
+  {
+   "name": "calib_w_bsfc",
+   "value": 1.0,
+   "unit": "-",
+   "status": "ASSUMED",
+   "source": "weight in J"
+  },
+  {
+   "name": "calib_w_egt",
+   "value": 1.0,
+   "unit": "-",
+   "status": "ASSUMED",
+   "source": "weight in J"
+  },
+  {
+   "name": "sens_ivc_abdc_rad",
+   "value": [
+    30,
+    40,
+    50
+   ],
+   "unit": "deg",
+   "status": "CONFIRMED",
+   "source": "algorithm spec"
+  },
+  {
+   "name": "accept_e0_power",
+   "value": 0.05,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "suggested threshold (decision gate 6)"
+  },
+  {
+   "name": "accept_e0_bsfc",
+   "value": 0.08,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "suggested 5 to 8 %, upper value used (decision gate 6)"
+  },
+  {
+   "name": "accept_e0_egt",
+   "value": 0.05,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "suggested threshold (decision gate 6)"
+  },
+  {
+   "name": "accept_blend",
+   "value": 0.1,
+   "unit": "-",
+   "status": "OPEN",
+   "source": "suggested 8 to 10 %, upper value used (decision gate 6)"
+  }
+ ]
+}
