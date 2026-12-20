@@ -75,7 +75,7 @@ with st.sidebar:
         st.slider("Intake air temperature (K)", 290, 380, key="t_ivc")
 
     with st.expander("4. Advanced model settings (for engineers)"):
-        st.caption("These are placeholders or open decisions in the model. "
+        st.caption("These values are temporary and open to changes in the model. "
                    "Changing them is how the model is tuned to measured data.")
         st.slider("Burn duration change (° vs. default)", -15, 15, key="burn_shift_deg",
                   help="Default is about 60° for gasoline. Longer burn = slower, softer combustion.")
